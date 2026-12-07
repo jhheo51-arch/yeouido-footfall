@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>일요일 행사 후보 비교 | 여의도 유동인구</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f3;color:#1d302a;font:16px/1.55 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:clamp(16px,4vw,48px)}a{color:#185c4a}h1{font-size:clamp(27px,4vw,44px);margin:18px 0 4px}h2{font-size:21px;margin:0 0 10px}h3{margin:0;font-size:18px}.panel,article{background:white;border:1px solid #cedad3;border-radius:14px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid article{margin:0}label{display:block;font-weight:650}button,select,textarea{font:inherit;padding:8px;border-radius:6px;border:1px solid #70867b;max-width:100%;min-height:44px}button,summary{cursor:pointer}button{background:#155844;color:white}button:disabled{background:#657069}select,textarea{width:100%;background:white;color:inherit}textarea{display:block;margin-bottom:10px}p{margin:8px 0}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 3px;text-align:right;border-bottom:1px solid #dce4df}th:first-child,td:first-child{text-align:left}summary{padding:8px 0;color:#175740}.data-table{overflow-x:auto}#saved button{margin:4px 8px 4px 0}.note{white-space:pre-wrap;overflow-wrap:anywhere}.metric{font-size:22px;font-weight:700}.muted{color:#4a6055}button:focus-visible,:focus-visible{outline:3px solid #9e6810;outline-offset:2px}@media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<a href="index.html">유동인구 대시보드</a><h1>일요일 행사 후보 비교</h1>
+<p>두 후보 중 이른 날짜가 시작되기 전까지의 관측으로 결정합니다. 이유를 저장하면 두 날짜의 실제 하차 인원을 확인할 수 있습니다.</p>
+<section class="panel"><h2>후보일</h2><div class="grid"><label>후보 A<select id="first"></select></label><label>후보 B<select id="second"></select></label></div></section>
+<section class="panel"><h2>당시 확인 가능한 근거</h2><p id="cutoff"></p><p class="muted">각 후보와 같은 달의 일요일 중 날짜 숫자가 ±7일 이내인 과거 관측을 비교합니다. 날씨는 역사 관측값입니다.</p><div id="proof" class="grid"></div></section>
+<form class="panel" id="decision"><h2>행사일 선택</h2><label for="choice">선택할 후보</label><select id="choice" required></select><label for="reason">선택 이유</label><textarea rows="3" id="reason" maxlength="1000" required></textarea><button id="submit">판단 저장 및 실제값 보기</button></form>
+<p id="status" role="status"></p><section id="result" class="panel" hidden tabindex="-1"></section>
+<section class="panel"><h2>저장한 판단</h2><p class="muted">이 브라우저에 선택 당시의 비교 날짜, 하차 인원과 날씨까지 함께 보관합니다.</p><div id="saved"></div></section>
+<footer>역별 하차는 서울 열린데이터광장 OA-12914, 날씨는 Open-Meteo 서울 격자 관측 자료입니다. 하차 인원에는 매장 외 목적의 이동도 포함됩니다. <a href="https://github.com/jhheo51-arch/yeouido-footfall#데이터">출처와 이용 조건</a></footer>
+</main><script src="data.js"></script><script src="sunday.js"></script></body></html>
